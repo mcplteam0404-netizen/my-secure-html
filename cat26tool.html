@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT Percentile Calculator - Get Your College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .main-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: #000;
+            letter-spacing: -1px;
+        }
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        .left-panel, .right-panel {
+            padding: 40px;
+        }
+        .left-panel {
+            background: #f8f9fa;
+            border-right: 3px solid #e0e0e0;
+        }
+        .right-panel {
+            background: white;
+        }
+        h2 {
+            color: #2d3748;
+            margin-bottom: 25px;
+            font-size: 28px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #4a5568;
+            margin: 20px 0 10px 0;
+            font-size: 18px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background: white;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .result-box h3 {
+            color: white;
+            margin: 10px 0;
+            font-size: 24px;
+        }
+        .college-box {
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+        .college-box h3 {
+            color: #2d3748;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        .college-box h3:first-child {
+            margin-top: 0;
+        }
+        .college-box ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        .college-box li {
+            padding: 5px 0;
+            color: #4a5568;
+        }
+        .tip-note {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 15px;
+            padding: 12px;
+            background: #edf2f7;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #2d3748;
+            color: white;
+            font-size: 14px;
+        }
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .left-panel {
+                border-right: none;
+                border-bottom: 3px solid #e0e0e0;
+            }
+            .left-panel, .right-panel {
+                padding: 25px;
+            }
+        }
+
+        /* POPUP OVERLAY */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .modal {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            animation: pop 0.25s ease-out;
+        }
+        .modal h2 {
+            border-bottom: none;
+            margin-bottom: 15px;
+        }
+        .modal-close {
+            text-align: right;
+            margin-bottom: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            color: #718096;
+        }
+        .modal-close:hover {
+            color: #4a5568;
+        }
+        @keyframes pop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <h1 class="main-title">Get Your College</h1>
+    </div>
+
+    <!-- POPUP FORM FOR LEADS -->
+    <div id="leadModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-close" id="closeModal">✖ Close</div>
+            <h2>Enter Your Details</h2>
+            <div class="input-group">
+                <input type="text" id="studentName" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <input type="email" id="studentEmail" placeholder="Email ID" required>
+            </div>
+            <div class="input-group">
+                <input type="tel" id="studentMobile" placeholder="Mobile Number" required>
+            </div>
+            <div class="input-group">
+                <input type="tel" id="studentWhatsapp" placeholder="Student WhatsApp Number" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="studentCity" placeholder="City" required>
+            </div>
+            <button id="submitLeadBtn">Submit & View Result</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="content-wrapper">
+            <div class="left-panel">
+                <h2>📝 CAT Score Calculator</h2>
+                
+                <h3>📖 VARC (Verbal Ability & Reading Comprehension)</h3>
+                <div class="input-group">
+                    <input id="varcC" class="field" type="number" placeholder="Correct Answers" value="0">
+                </div>
+                <div class="input-group">
+                    <input id="varcW" class="field" type="number" placeholder="Wrong Answers" value="0">
+                </div>
+                
+                <h3>🧩 DILR (Data Interpretation & Logical Reasoning)</h3>
+                <div class="input-group">
+                    <input id="dilrC" class="field" type="number" placeholder="Correct Answers" value="0">
+                </div>
+                <div class="input-group">
+                    <input id="dilrW" class="field" type="number" placeholder="Wrong Answers" value="0">
+                </div>
+                
+                <h3>🔢 QA (Quantitative Ability)</h3>
+                <div class="input-group">
+                    <input id="qaC" class="field" type="number" placeholder="Correct Answers" value="0">
+                </div>
+                <div class="input-group">
+                    <input id="qaW" class="field" type="number" placeholder="Wrong Answers" value="0">
+                </div>
+                
+                <button id="calcBtn">🎯 Calculate My Percentile</button>
+                
+                <div class="tip-note">
+                    <strong>💡 Pro Tip:</strong> Press Enter to jump to the next input field. After the last input, pressing Enter will automatically calculate your results!
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <h2>📊 Your Results</h2>
+                <div id="result"></div>
+                <div id="collegeList"></div>
+                
+                <div class="tip-note">
+                    <strong>ℹ️ Note:</strong> Percentile is estimated using simulation of a large mock population (30,000 candidates) to provide realistic results. Official percentile will only be available from CAT authorities.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Powered by <a href="https://getyourcollege.in" target="_blank"><strong>Get Your College</strong></a> | Your Trusted Education Partner 🎓
+        </div>
+    </div>
+
+    <script>
+        // ENTER navigation behavior
+        const fields = document.querySelectorAll(".field");
+        fields.forEach((field, idx) => {
+            field.addEventListener("focus", () => {
+                if (field.value === "0") field.value = "";
+            });
+            field.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    if (idx < fields.length - 1) fields[idx + 1].focus();
+                    else document.getElementById("calcBtn").click();
+                }
+            });
+        });
+
+        // Simulation logic
+        let simulatedScores = [];
+        const SIM_COUNT = 30000;
+
+        function randNormal(mean = 0, std = 1) {
+            let u = 0, v = 0;
+            while(u === 0) u = Math.random();
+            while(v === 0) v = Math.random();
+            let z = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+            return z * std + mean;
+        }
+
+        function clamp(v, a, b) {
+            return Math.max(a, Math.min(b, v));
+        }
+
+        function buildSimulation() {
+            simulatedScores = new Array(SIM_COUNT);
+            for (let i = 0; i < SIM_COUNT; i++) {
+                if (Math.random() < 0.03) {
+                    let s = Math.round(randNormal(140, 10));
+                    simulatedScores[i] = clamp(s, 0, 198);
+                } else {
+                    let s = Math.round(randNormal(65, 28));
+                    simulatedScores[i] = clamp(s, 0, 198);
+                }
+            }
+            simulatedScores.sort((a,b)=>a-b);
+        }
+
+        function percentileFromSimulation(rawScore) {
+            let lo = 0, hi = simulatedScores.length;
+            while (lo < hi) {
+                let mid = (lo + hi) >> 1;
+                if (simulatedScores[mid] <= rawScore) lo = mid + 1;
+                else hi = mid;
+            }
+            let pct = (lo / simulatedScores.length) * 100;
+            if (pct < 0) pct = 0;
+            if (pct > 100) pct = 100;
+            return +(pct.toFixed(2));
+        }
+
+        setTimeout(buildSimulation, 20);
+
+        const colleges = {
+            "97-100": {
+                real: ["IIM Ahmedabad","IIM Bangalore","IIM Calcutta","IIM Lucknow","XLRI Jamshedpur","FMS Delhi","IIT Delhi (MBA)","IIT Bombay SJMSOM","IIM Kozhikode","IIM Indore"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "95-97": {
+                real: ["MDI Gurgaon","SPJIMR Mumbai","IIFT Delhi","NMIMS Mumbai","TAPMI Manipal","IMT Ghaziabad","XIM Bhubaneswar","JBIMS Mumbai","Great Lakes Chennai","IRMA Anand"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "90-95": {
+                real: ["KJ Somaiya Mumbai","Welingkar Mumbai","LIBA Chennai","Jaipuria Noida","BIMTECH Greater Noida","FORE Delhi","IFMR Chennai","Christ University","IISWBM Kolkata","XIME Bangalore"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "85-90": {
+                real: ["NMIMS Mumbai (lower rounds)","IMI Kolkata","GL Bajaj","UPES Dehradun","Amity Noida","Chitkara University","Galgotias University","GITAM Hyderabad","SRM Chennai","DR DY Patil Mumbai"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "80-85": {
+                real: ["BIM Trichy","IISWBM Kolkata","XISS Ranchi","Jaipuria Lucknow","SIBM Pune","IBS Hyderabad","IMS Ghaziabad","IFHE Hyderabad","SCMHRD","KIIT SOM"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "75-80": {
+                real: ["BIMTECH","FORE Delhi","IMS Noida","LBSIM Delhi","NDIM Delhi","Chitkara Business School","Manav Rachna","KJ Somaiya","MIT-WPU Pune","JIMS Rohini"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "70-75": {
+                real: ["Lovely Professional University","Shoolini University","Apeejay School of Management","Galgotias","GL Bajaj","IMS DAVV","IPS Academy","IILM","PIMR Indore","MSRIM Bangalore"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "65-70": {
+                real: ["Amity University","Chitkara University","UPES","Indus University","JIMS Rohini","IBS Gurgaon","FIIB Delhi","Medi-Caps","SAGE University","RBU Bhopal"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "60-65": {
+                real: ["Regional Private Colleges","State University MBA Departments","Distance MBA","Online MBA","Affiliated Colleges","Local Campuses","Tier-3 B-Schools","Emerging Colleges","Working-professional MBAs","Govt Institutes"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            },
+            "below": {
+                real: ["Local Tier-3 Colleges","New Private MBA Schools","Regional Institutes","Emerging B-Schools","Small Colleges","College 6","College 7","College 8","College 9","College 10"],
+                rec: ["Recommended College 1","Recommended College 2","Recommended College 3","Recommended College 4","Recommended College 5"]
+            }
+        };
+
+        const leadModal = document.getElementById('leadModal');
+        const calcBtn = document.getElementById('calcBtn');
+        const submitLeadBtn = document.getElementById('submitLeadBtn');
+        const closeModal = document.getElementById('closeModal');
+
+        let lastRaw = 0;
+        let lastPct = 0;
+
+        // Step 1: when user clicks calculate → open popup
+        calcBtn.addEventListener('click', () => {
+            leadModal.style.display = 'flex';
+        });
+
+        // Close modal (if needed)
+        closeModal.addEventListener('click', () => {
+            leadModal.style.display = 'none';
+        });
+
+        // Helper to calculate score & display result
+        function calculateAndShowResult() {
+            const varcC = Number(document.getElementById('varcC').value) || 0;
+            const varcW = Number(document.getElementById('varcW').value) || 0;
+            const dilrC = Number(document.getElementById('dilrC').value) || 0;
+            const dilrW = Number(document.getElementById('dilrW').value) || 0;
+            const qaC = Number(document.getElementById('qaC').value) || 0;
+            const qaW = Number(document.getElementById('qaW').value) || 0;
+
+            // Limits
+            if (varcC + varcW > 24) {
+                alert("❌ VARC total (Correct + Wrong) cannot exceed 24.");
+                document.getElementById('varcC').style.borderColor = "red";
+                document.getElementById('varcW').style.borderColor = "red";
+                return false;
+            } else {
+                document.getElementById('varcC').style.borderColor = "#e2e8f0";
+                document.getElementById('varcW').style.borderColor = "#e2e8f0";
+            }
+
+            if (dilrC + dilrW > 22) {
+                alert("❌ DILR total (Correct + Wrong) cannot exceed 22.");
+                document.getElementById('dilrC').style.borderColor = "red";
+                document.getElementById('dilrW').style.borderColor = "red";
+                return false;
+            } else {
+                document.getElementById('dilrC').style.borderColor = "#e2e8f0";
+                document.getElementById('dilrW').style.borderColor = "#e2e8f0";
+            }
+
+            if (qaC + qaW > 22) {
+                alert("❌ QA total (Correct + Wrong) cannot exceed 22.");
+                document.getElementById('qaC').style.borderColor = "red";
+                document.getElementById('qaW').style.borderColor = "red";
+                return false;
+            } else {
+                document.getElementById('qaC').style.borderColor = "#e2e8f0";
+                document.getElementById('qaW').style.borderColor = "#e2e8f0";
+            }
+
+            let raw = varcC*3 - varcW + dilrC*3 - dilrW + qaC*3 - qaW;
+            raw = Math.max(0, Math.min(198, Math.round(raw)));
+
+            if (simulatedScores.length === 0) buildSimulation();
+            const pct = percentileFromSimulation(raw);
+
+            lastRaw = raw;
+            lastPct = pct;
+
+            let key = "below";
+            if (pct >= 97) key = "97-100";
+            else if (pct >= 95) key = "95-97";
+            else if (pct >= 90) key = "90-95";
+            else if (pct >= 85) key = "85-90";
+            else if (pct >= 80) key = "80-85";
+            else if (pct >= 75) key = "75-80";
+            else if (pct >= 70) key = "70-75";
+            else if (pct >= 65) key = "65-70";
+            else if (pct >= 60) key = "60-65";
+
+            document.getElementById('result').innerHTML = `
+                <div class="result-box">
+                    <h3>📈 Raw Score: ${raw}/198</h3>
+                    <h3>🎯 Estimated Percentile: ${pct}%</h3>
+                </div>`;
+
+            const set = colleges[key];
+            let html = '<div class="college-box"><h3>🏆 Top 10 Colleges You Can Target</h3><ol>';
+            set.real.forEach(c => html += `<li>${c}</li>`);
+            html += "</ol><h3>⭐ Top 5 Recommended Colleges</h3><ol>";
+            set.rec.forEach(r => html += `<li>${r}</li>`);
+            html += "</ol></div>";
+            document.getElementById('collegeList').innerHTML = html;
+
+            return true;
+        }
+
+        // Step 2: when popup form submitted → calculate + send to WhatsApp + show result
+        submitLeadBtn.addEventListener('click', () => {
+            const name = document.getElementById('studentName').value.trim();
+            const email = document.getElementById('studentEmail').value.trim();
+            const mobile = document.getElementById('studentMobile').value.trim();
+            const whatsappStudent = document.getElementById('studentWhatsapp').value.trim();
+            const city = document.getElementById('studentCity').value.trim();
+
+            if (!name || !email || !mobile || !whatsappStudent || !city) {
+                alert("Please fill all the details in the form.");
+                return;
+            }
+
+            // First calculate result
+            const ok = calculateAndShowResult();
+            if (!ok) return;
+
+            // Build WhatsApp message
+            const varcC = document.getElementById('varcC').value || "0";
+            const varcW = document.getElementById('varcW').value || "0";
+            const dilrC = document.getElementById('dilrC').value || "0";
+            const dilrW = document.getElementById('dilrW').value || "0";
+            const qaC = document.getElementById('qaC').value || "0";
+            const qaW = document.getElementById('qaW').value || "0";
+
+            const msg =
+`New CAT Lead from Get Your College:
+
+Name: ${name}
+Email: ${email}
+Mobile: ${mobile}
+Student WhatsApp: ${whatsappStudent}
+City: ${city}
+
+VARC: Correct ${varcC}, Wrong ${varcW}
+DILR: Correct ${dilrC}, Wrong ${dilrW}
+QA:   Correct ${qaC}, Wrong ${qaW}
+
+Raw Score: ${lastRaw}/198
+Estimated Percentile: ${lastPct}%
+`;
+
+            const encodedMsg = encodeURIComponent(msg);
+
+            // Your WhatsApp number with country code (no +, no spaces)
+            const counselorNumber = "917089434343";
+
+            const waUrl = `https://wa.me/${counselorNumber}?text=${encodedMsg}`;
+
+            // Close modal
+            leadModal.style.display = 'none';
+
+            // Open WhatsApp (web or app depending on device)
+            window.open(waUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
